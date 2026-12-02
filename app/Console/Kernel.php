@@ -35,6 +35,13 @@ class Kernel extends ConsoleKernel
             ->environments(['production', 'prod'])
             ->withoutOverlapping()
             ->appendOutputTo(storage_path('logs/backup.log'));
+
+        // Sodiena database backup
+        $schedule->command('db:backup-google-drive --database=sodiena --subject=sodiena')
+            ->dailyAt('03:00')
+            ->environments(['production', 'prod'])
+            ->withoutOverlapping()
+            ->appendOutputTo(storage_path('logs/backup.log'));
     }
 
     /**
